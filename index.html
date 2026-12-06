@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Las Islas Marías</title>
+  <meta name="description" content="Las Islas Marías, a cooperative survival card game. Play the browser demo.">
+  <style>
+    :root {
+      --bg: #12161f;
+      --ink: #f4e7c8;
+      --muted: #b7a990;
+      --ocean: #1a5276;
+      --card: #1b2130;
+      --line: #ffffff22;
+      --gold: #e8c36a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: Georgia, "Liberation Serif", serif;
+      background:
+        radial-gradient(1000px 480px at 8% -10%, #1a527655, transparent),
+        radial-gradient(700px 420px at 110% 0%, #2d6a4f33, transparent),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: var(--gold); }
+    header, main, footer { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 48px 0 12px; }
+    .kicker {
+      font-family: "Segoe UI", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Segoe UI", sans-serif;
+      font-weight: 650;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+    .es { font-size: 1.25rem; margin: 8px 0 0; }
+    .lead { max-width: 40rem; color: var(--ink); }
+    .es-sum { max-width: 40rem; color: var(--muted); }
+    .play {
+      display: inline-block;
+      margin: 8px 0 28px;
+      padding: 14px 28px;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #1b1710;
+      background: linear-gradient(#f0d48a, #c9952e);
+      border-radius: 12px;
+      box-shadow: 0 4px 0 #8a6a20;
+    }
+    .play:hover { filter: brightness(1.06); }
+    .note { color: var(--muted); max-width: 40rem; }
+    figure { margin: 0 0 28px; }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0d1118;
+      display: block;
+    }
+    figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Cooperative survival card game</p>
+    <h1>Las Islas Marías</h1>
+    <p class="es">Nadie viene. Hay que salir.</p>
+    <p class="es-sum">Juego cooperativo en las Islas Marías. El ferry de San Blas no vuelve. De día recolectan y arman la salida; de noche aguantan. De 3 a 10 jugadores.</p>
+    <p class="lead">The ferry from San Blas does not come back. You are on the Islas Marías, off Nayarit, and the only way off is the one you build: a panga, the airstrip plane, or the Magdalena lighthouse.</p>
+    <a class="play" href="demo/">Play the demo</a>
+    <p class="note">One device. Spanish. Solo, or a hotseat practice where you move every chair. A room for several phones lives on the private server and is not in this copy.</p>
+  </header>
+  <main>
+    <figure>
+      <img src="screenshots/setup.png" alt="Setup screen for Las Islas Marías, with solo play and hotseat practice">
+      <figcaption>Setup. Choose a face, then play alone or practice with several chairs.</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/board.png" alt="Mid-game table with player seats on Isla María Madre">
+      <figcaption>Mid-game. Energy, the island, and the day’s job.</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/card.png" alt="Close-up of a game card">
+      <figcaption>A card up close.</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/catalog.png" alt="The printable card catalog, listing every card">
+      <figcaption>The card catalog, the print reference that exists today. A poker-sheet PDF is still to come.</figcaption>
+    </figure>
+  </main>
+  <footer>
+    <p>Fred Daniel. All rights reserved. The full source is private. <a href="https://x.com/Fredy3o">X</a></p>
+  </footer>
+</body>
+</html>

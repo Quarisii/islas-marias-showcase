@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12161f">
+  <title>Las Islas Marías</title>
+  <link rel="stylesheet" href="css/game.css">
+  <script>
+    /* Static copy: one device, no room server. */
+    document.documentElement.classList.add("offline-app");
+  </script>
+</head>
+<body class="host-device">
+  <div id="home" class="setup">
+    <div class="panel">
+      <h2>Las Islas Marías</h2>
+      <p class="file-warn hidden" id="file-warn">Esta copia se juega en esta página: práctica o contra los presos. No abre sala.</p>
+      <p class="player-only hint">Nombre y el código de la sala. Luego Listo.</p>
+      <div class="launch-join">
+        <label>Tu nombre</label>
+        <input id="my-name" maxlength="18" placeholder="Déjalo vacío y te toca un apodo">
+        <label class="join-code-label net-only">Código de la sala</label>
+        <input id="join-code" class="net-only" name="sala-codigo" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+        <div class="actions net-only">
+          <button type="button" id="btn-join-go">Listo</button>
+          <button type="button" id="btn-create" class="host-only">Crear sala</button>
+        </div>
+      </div>
+      <p class="story">El bioturismo iba a ser divertido, dijeron. Pero el ferry de San Blas no volvió para recogerlos. Quedaron en el archipiélago, frente a Nayarit: cuatro islas, el Pacífico de reja, y lo que el monte y los restos del penal todavía den.</p>
+      <p>Nadie viene. No hay rescate. Hay que <strong>salir</strong>.</p>
+      <p class="host-only net-only">Hasta 10 teléfonos, un código de sala — o practicas aquí.</p>
+      <p class="offline-only">En este teléfono juegas aquí mismo: práctica (tú mueves las sillas) o contra los presos. No hace falta servidor ni sala.</p>
+      <label>Género</label>
+      <select id="my-gender">
+        <option value="mujer">Mujer</option>
+        <option value="hombre">Hombre</option>
+      </select>
+      <p class="hint">Elige cara, o no toques ninguna y sale al azar.</p>
+      <div class="portrait-grid" id="home-portraits"></div>
+      <p class="hint">No hay límite de noches. Siguen hasta que zarpen o no quede nadie.</p>
+      <div class="host-only">
+      <label>Fogatas</label>
+      <select id="split-mode">
+        <option value="coop">Todos juntos (una fogata)</option>
+        <option value="teams">Dos fogatas (se pueden robar)</option>
+        <option value="solo">Cada quien su fogata</option>
+      </select>
+      <p class="hint" id="split-hint">Una sola fogata, se comparte todo. Si eligen dos fogatas o cada quien, lo de la otra no se toca — salvo que la noche deje robar o pegar.</p>
+      <label>Compañeros (solo)</label>
+      <select id="companion-count">
+        <option value="0">Ninguno</option>
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      <label>Presos (hasta 10 NPC)</label>
+      <select id="npc-count">
+        <option value="0" selected>Ninguno</option>
+        <option value="1">1 preso más</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="8">8</option>
+        <option value="10">10</option>
+      </select>
+      <p class="hint">Compañeros: náufragos en <strong>tu</strong> fogata, juegan solos. Presos: otra fogata, no son de fiar. <strong>Ninguno</strong> en Presos no añade penal.</p>
+      <div class="actions">
+        <button type="button" id="btn-vs-npc">Jugar solo</button>
+      </div>
+      <p class="hint">Tú mueves tu silla. Compañeros y presos se mueven solos. Practicar (abajo) no usa estas cuentas: son sillas que tú mueves.</p>
+      </div>
+      <div class="host-only">
+      <hr class="rule">
+      <label>Practicar aquí (tú mueves todas las sillas)</label>
+      <select id="hotseat-n">
+        <option value="1">1 (tú + compañeros vs presos)</option>
+        <option value="3">3 jugadores</option>
+        <option value="4" selected>4 jugadores</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="8">8</option>
+        <option value="10">10</option>
+      </select>
+      <div class="actions">
+        <button class="ghost" id="btn-hotseat">Practicar en este aparato</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cast" class="setup hidden">
+    <div class="panel" style="width:min(760px,100%)">
+      <h2>Los náufragos</h2>
+      <p class="hint">Nombre y cara por silla. Si el nombre va vacío, le toca un apodo mexicano. Si no eliges cara, sale al azar.</p>
+      <div id="cast-slots"></div>
+      <div class="actions">
+        <button id="btn-cast-random">Todos al azar</button>
+        <button id="btn-cast-go">Empezar</button>
+        <button class="ghost" id="btn-cast-back">Atrás</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lobby" class="setup hidden">
+    <div class="panel">
+      <div class="code-board" id="lobby-code-board" role="button" tabindex="0" title="Toca para copiar">
+        <p class="code-board-label">Código de la sala</p>
+        <div class="lobby-code" id="lobby-code">————</div>
+        <p class="code-board-hint" id="lobby-copy-hint">Toca para copiar · díselo a los teléfonos</p>
+      </div>
+      <div class="code-board hidden" id="lobby-wifi-board" role="button" tabindex="0" title="Toca para copiar la clave">
+        <p class="code-board-label">Wi‑Fi del juego</p>
+        <div class="lobby-code" id="lobby-wifi-ssid">Islas Marias</div>
+        <p class="code-board-hint">Clave</p>
+        <div class="lobby-code" id="lobby-wifi-pass"></div>
+        <p class="code-board-hint" id="lobby-wifi-copy-hint">Toca para copiar la clave · misma idea que el código</p>
+      </div>
+      <div class="actions lobby-ready-top">
+        <button type="button" id="btn-lobby-ready">Listo</button>
+        <button id="btn-start">Zarpar (empezar)</button>
+      </div>
+      <p class="hint">Cada aparato toca <strong>Listo</strong>. Quien abrió la sala toca Zarpar cuando quiera: quien no marcó Listo se queda fuera.</p>
+      <div id="lobby-join"></div>
+      <p class="hint" id="lobby-url"></p>
+      <h3>En el muelle</h3>
+      <ul id="lobby-list"></ul>
+      <p class="hint" id="lobby-count"></p>
+      <div id="lobby-split"></div>
+      <div class="actions">
+        <button class="ghost" id="btn-lobby-leave">Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="play" class="wrap hidden">
+    <div id="go-slot" class="go-fixed"></div>
+    <div class="play-chrome">
+      <header class="top">
+        <div>
+          <h1>Las Islas Marías</h1>
+          <p class="sub" id="play-sub">Nadie viene. Hay que salir.</p>
+        </div>
+        <div class="meta">
+          <span class="pill" id="room-pill" hidden></span>
+          <span class="pill" id="island-pill">Isla María Madre</span>
+          <span class="pill" id="night-count">Noche 0</span>
+          <span class="pill" id="phase">—</span>
+          <span class="pill" id="fire">Fogata</span>
+          <span class="pill" id="faro">Faro</span>
+          <span class="pill" id="chamizo">Chamizo</span>
+          <span class="pill" id="escape">Salida</span>
+        <span class="pill" id="guard-pill" hidden>Guardia</span>
+        <span class="pill" id="lead-pill" hidden>Líder</span>
+        </div>
+      </header>
+      <div id="passbar" class="passbar hidden"></div>
+    </div>
+    <div class="play-stack">
+      <div id="me-seat" class="play-me"></div>
+      <div id="table-main"></div>
+      <div class="others" id="others"></div>
+      <div class="players" id="players"></div>
+      <div id="craft-guide"></div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div class="peek hidden" id="peek">
+    <div class="peek-card">
+      <img id="peek-art" alt="">
+      <h2 id="peek-title"></h2>
+      <p id="peek-body"></p>
+      <div class="actions"><button type="button" id="peek-close">Cerrar</button></div>
+    </div>
+  </div>
+
+  <button type="button" class="ghost" id="btn-play-lobby" hidden>Al muelle</button>
+
+  <div class="event-over hidden" id="event-over"></div>
+
+  <div class="over hidden" id="over">
+    <div class="panel">
+      <img id="over-art" class="over-art" alt="" hidden>
+      <h2 id="over-title">Fin</h2>
+      <p id="over-body"></p>
+      <ul class="memory-list hidden" id="over-names"></ul>
+      <div class="actions"><button id="again">Continuar</button></div>
+    </div>
+  </div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/catalog-extra.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    /* GitHub Pages is not localhost, so the game hides the host controls.
+       This demo is only the one-device game, so keep them. */
+    document.documentElement.classList.add("offline-app");
+    document.body.classList.add("offline-app", "host-device");
+  </script>
+</body>
+</html>
